@@ -1,0 +1,31 @@
+<header class="masthead">
+  <div class="masthead__inner-wrap">
+    <nav id="site-nav" class="masthead__menu bilingual-nav" aria-label="{% if zh %}主导航{% else %}Main navigation{% endif %}">
+      <a class="site-title" href="{{ home | relative_url }}">{{ site_title | escape }}</a>
+      <ul class="bilingual-links">
+        {% for link in site.data.navigation.main %}
+          {% assign path = link.url %}
+          {% if zh %}{% assign path = path | prepend: '/zh' %}{% endif %}
+          <li class="masthead__menu-item">
+            <a href="{{ path | relative_url }}"{% if page.url == path %} aria-current="page"{% endif %}>
+              {%- if zh -%}{{ link.title_zh }}{%- else -%}{{ link.title }}{%- endif -%}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      <a class="language-switch" lang="{{ other_lang }}" hreflang="{{ other_lang }}" href="{{ other_url | relative_url }}">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4.4" ry="10"></ellipse><path d="M2 12h20"></path>
+        </svg>
+        {% if zh %}English{% else %}中文{% endif %}
+      </a>
+      {% if site.search %}
+        <button type="button" class="search__toggle" aria-label="{% if zh %}搜索{% else %}Toggle search{% endif %}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path>
+          </svg>
+        </button>
+      {% endif %}
+    </nav>
+  </div>
+</header>

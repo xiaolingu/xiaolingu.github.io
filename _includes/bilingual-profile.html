@@ -1,0 +1,26 @@
+<div class="h-card" itemscope itemtype="https://schema.org/Person">
+  <div class="author__avatar">
+    <a href="{{ home | relative_url }}">
+      <img src="{{ site.author.avatar | relative_url }}" alt="{{ author.name }}" class="u-photo" itemprop="image">
+    </a>
+  </div>
+  <div class="author__content">
+    <h3 class="author__name p-name" itemprop="name">
+      <a class="u-url" href="{{ home | relative_url }}" itemprop="url" rel="me">{{ author.name }}</a>
+    </h3>
+    <div class="author__bio p-note" itemprop="description">{{ author.bio | markdownify }}</div>
+  </div>
+  <div class="author__urls-wrapper">
+    <button type="button" class="btn btn--inverse">{% if zh %}相关链接{% else %}Follow{% endif %}</button>
+    <ul class="author__urls social-icons">
+      {% for link in site.author.links %}
+        {% assign url = link.url %}
+        {% if url == '/' %}{% assign url = home | relative_url %}{% endif %}
+        <li><a href="{{ url }}" rel="nofollow noopener noreferrer me">
+          <i class="{{ link.icon }}" aria-hidden="true"></i>
+          <span class="label">{% if zh %}{{ link.label_zh | default: link.label }}{% else %}{{ link.label }}{% endif %}</span>
+        </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>

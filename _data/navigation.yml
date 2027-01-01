@@ -6,7 +6,10 @@ main:
   # - title: "Tags"
   #   url: /tags/
   - title: "Publications"
+    title_zh: "学术论文"
     url: /publication/
-  - title: "About"
-    url: /about/
+  # Restore both links when the About pages have content.
+  # - title: "About"
+  #   title_zh: "关于我"
+  #   url: /about/
 

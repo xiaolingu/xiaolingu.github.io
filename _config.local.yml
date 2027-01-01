@@ -1,0 +1,4 @@
+# Match the release pinned by remote_theme in _config.yml.
+remote_theme: false
+theme: minimal-mistakes-jekyll
+github: false

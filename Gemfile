@@ -19,6 +19,7 @@
 source "https://rubygems.org"
 
 gem "github-pages", group: :jekyll_plugins
+gem "minimal-mistakes-jekyll", "4.24.0"
 gem "tzinfo-data"
 gem "wdm", "~> 0.2.0", platforms: [:mingw, :mswin, :x64_mingw]
 

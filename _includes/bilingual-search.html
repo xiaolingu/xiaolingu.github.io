@@ -1,0 +1,12 @@
+{% if zh %}
+  {% assign prompt = "搜索主页和学术论文…" %}
+{% else %}
+  {% assign prompt = "Enter your search term…" %}
+{% endif %}
+<div class="search-content__inner-wrap">
+  <div role="search">
+    <label for="search" class="sr-only">{{ prompt }}</label>
+    <input type="search" id="search" class="search-input" placeholder="{{ prompt }}">
+  </div>
+  <div id="results" class="results" aria-live="polite"></div>
+</div>
